@@ -1,86 +1,196 @@
 <!DOCTYPE html>
-<htlm len="en">
+<html lang="en">
 
-    <head>
-        <title>Syllabus </title>
-        <article></article>
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore syllabi from every faculty, across universities.">
+    <title>Higher Syllabus</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- defer = load the script after the page is built -->
+    <script src="script.js" defer></script>
+</head>
 
-    <body id="body_id">
-        <header id="head_section_p1">
-            <section id="head_section_p2">
-                <div id="syllabus">
-                    <img id="syllabus_logo" ref="#">
-                    <h1>Syllabus</h1>
+<body>
 
-                </div>
-                <div id="search_bar">
-                    <input id="search_box" type="search">
-                </div>
-            </section>
-            <section nid="nav_box">
-                <div id="nav_section">
-                    <nav id="head_nav_id">
-                        <ul id="nav_list">
-                            <a id="nav_link" href="#">Home </a>
-                            <a id="nav_link" href="#">About </a>
-                            <a id="nav_link" href="#">University </a>
-                            <a id="nav_link" href="#">Bookmarks </a>
-                        </ul>
-                    </nav>
-                </div>
-                <div>
-                    <button id="mode-toggle" type="button" aria-pressed="false">
-                        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                            aria-hidden="true">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="3" y2="12"></line>
-                            <line x1="21" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                        </svg>
-                    </button>
-                    <button type="button">
-                        <i class="fa-solid fa-right-to-bracket"></i> Log In
-                    </button>
-                    <a id="login" href="#">Login </a>
-                </div>
+    <!-- ============ HEADER ============ -->
+    <header id="site-header">
+        <div class="container" id="header-inner">
 
-            </section>
+            <!-- Left: logo + search -->
+            <div id="header-left">
+                <a id="logo" href="index.html">
+                    <span id="logo-mark" aria-hidden="true">HS</span>
+                    <span id="logo-text">Higher Syllabus</span>
+                </a>
+
+                <form id="search-form" role="search" action="#" method="get">
+                    <label for="search-box" class="visually-hidden">Search a subject</label>
+                    <input id="search-box" name="q" type="search" placeholder="Search a subject..." autocomplete="off">
+                    <button id="search-btn" type="submit">Search</button>
+                </form>
+            </div>
+
+            <!-- Right: navigation + actions -->
+            <div id="header-right">
+                <nav id="main-nav" aria-label="Main navigation">
+                    <ul id="nav-list">
+                        <li><a class="nav-link" href="index.html">Home</a></li>
+                        <li><a class="nav-link" href="#">About</a></li>
+                        <li><a class="nav-link" href="#">University</a></li>
+                        <li><a class="nav-link" href="#">Bookmarks</a></li>
+                    </ul>
+                </nav>
+
+                <button id="mode-toggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">
+                    <!-- Sun icon (shown in light mode) -->
+                    <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon icon (shown in dark mode) -->
+                    <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <a id="login-link" href="#">Log In</a>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- ============ MAIN CONTENT ============ -->
+    <main id="main-content" class="container">
+
+        <!-- Section 1: department info + bookmark -->
+        <section id="department-info" aria-labelledby="department-name">
+            <div id="department-text">
+                <h1 id="department-name">Computer Science and Engineering</h1>
+                <p id="university-name">Jahangirnagar University, Savar, Dhaka</p>
+            </div>
+
+            <div id="bookmark-box">
+                <button id="bookmark-btn" type="button" aria-pressed="false"
+                    aria-label="Bookmark this department">&#9825;</button>
+                <small id="bookmark-hint">Log in first to bookmark</small>
+            </div>
+        </section>
+
+
+        <!-- Section 2: level and term selectors (data-level / data-term are read by JavaScript) -->
+        <section id="selectors" aria-label="Select level and term">
+            <div id="level-tabs" role="group" aria-label="Level">
+                <button type="button" class="tab-btn" data-level="1" aria-pressed="true">Level 1</button>
+                <button type="button" class="tab-btn" data-level="2" aria-pressed="false">Level 2</button>
+                <button type="button" class="tab-btn" data-level="3" aria-pressed="false">Level 3</button>
+                <button type="button" class="tab-btn" data-level="4" aria-pressed="false">Level 4</button>
+            </div>
+
+            <div id="term-tabs" role="group" aria-label="Term">
+                <button type="button" class="tab-btn" data-term="1" aria-pressed="true">Term 1</button>
+                <button type="button" class="tab-btn" data-term="2" aria-pressed="false">Term 2</button>
+            </div>
+        </section>
+
+
+        <!-- Section 3: course table (rows are created by script.js) -->
+        <section id="course-section" aria-labelledby="course-heading">
+            <div id="course-top">
+                <h2 id="course-heading">Courses: Level 1, Term 1</h2>
+                <p id="course-summary"></p>
+            </div>
+
+            <div id="table-wrap">
+                <table id="course-table">
+                    <caption class="visually-hidden">List of courses with credit and hours</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">No.</th>
+                            <th scope="col">Course Name</th>
+                            <th scope="col">Credit</th>
+                            <th scope="col">Hours</th>
+                            <th scope="col">Details</th>
+                        </tr>
+                    </thead>
+                    <tbody id="course-body">
+                        <!-- JavaScript fills this -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ============ SLIDING DETAIL WINDOW ============ -->
+    <div id="overlay"></div>
+
+    <aside id="course-detail" aria-labelledby="detail-title" aria-hidden="true">
+        <header id="detail-header">
+            <div>
+                <h2 id="detail-title">Course name</h2>
+                <p id="detail-meta">Credit | Hours</p>
+            </div>
+            <button id="detail-close" type="button" aria-label="Close details">&times;</button>
         </header>
-        <section id="section_2">
-            <div id="intro">
-                <h1 id="name">Computer Science and Engineering</h1>
-                <article id="university_name">Jahangirnagar University, Savar, Dhaka</article>
-            </div>
-            <div id="fav">
-                icon to add book mark if login|show little text to 'login first'
-            </div>
-        </section>
-        <section id="section_3">
-            <div id="year_or_level_tab">
 
-            </div>
-
-            <div id="terms_semester_tab">
-
-            </div>
-
-
-        </section>
-        <section id="section_4_main_information_table">
-
+        <section id="detail-topics-box">
+            <h3>Topics</h3>
+            <ul id="detail-topics"></ul>
         </section>
 
-        <footer id="footer">
+        <section id="detail-books-box">
+            <h3>Reference Books</h3>
+            <ul id="detail-books"></ul>
+        </section>
+    </aside>
 
-        </footer>
-    </body>
 
+    <!-- ============ FOOTER ============ -->
+    <footer id="site-footer">
+        <div class="container" id="footer-inner">
 
-</htlm>
+            <div id="footer-brand">
+                <p id="footer-title">Higher Syllabus</p>
+                <p id="footer-tagline">Look before you leap!!</p>
+            </div>
+
+            <nav id="footer-nav" aria-label="Footer navigation">
+                <ul id="footer-links">
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Share Syllabi</a></li>
+                    <li><a href="#">Terms &amp; Conditions</a></li>
+                </ul>
+            </nav>
+
+            <div id="footer-contact">
+                <p id="contact-title">Contact</p>
+                <ul id="social-links">
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">LinkedIn</a></li>
+                </ul>
+            </div>
+
+            <p id="copyright">&copy; iAmSomeBoy (Ashikur Rahman) JUCSE53</p>
+
+        </div>
+    </footer>
+
+</body>
+
+</html>

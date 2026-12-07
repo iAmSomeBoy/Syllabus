@@ -1,0 +1,599 @@
+/* =====================================================
+   Higher Syllabus - style.css  (black & white theme)
+   ===================================================== */
+
+
+/* 1. COLOR VARIABLES
+   Only black, white and greys. Change here, changes everywhere. */
+:root {
+    --bg: #f4f4f4;
+    --surface: #ffffff;
+    --text: #111111;
+    --muted: #666666;
+    --border: #dcdcdc;
+    --hover: #eeeeee;
+    --accent: #111111;          /* buttons, selected tab */
+    --accent-text: #ffffff;     /* text on top of --accent */
+    --shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    --radius: 10px;
+}
+
+/* Dark mode: script.js adds class="dark" to <body> */
+body.dark {
+    --bg: #0c0c0c;
+    --surface: #161616;
+    --text: #f2f2f2;
+    --muted: #9a9a9a;
+    --border: #2e2e2e;
+    --hover: #222222;
+    --accent: #f2f2f2;
+    --accent-text: #111111;
+    --shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+
+/* 2. RESET + PAGE BASICS */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.2s, color 0.2s;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* One shared width for header, main and footer so everything lines up */
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+/* Visible keyboard focus (good habit) */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+
+/* 3. HEADER (one compact row) */
+#site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+#header-left,
+#header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Logo = black square with "HS" + name */
+#logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+#logo-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+/* Search */
+#search-form {
+    display: flex;
+    gap: 6px;
+}
+
+#search-box {
+    width: 220px;
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+}
+
+#search-btn {
+    padding: 7px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 600;
+}
+
+#search-btn:hover {
+    opacity: 0.85;
+}
+
+/* Navigation */
+#nav-list {
+    display: flex;
+    gap: 2px;
+}
+
+.nav-link {
+    display: block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.nav-link:hover {
+    background: var(--hover);
+}
+
+/* Mode toggle + login */
+#mode-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+}
+
+#mode-toggle:hover {
+    background: var(--hover);
+}
+
+.moon-icon {
+    display: none;
+}
+
+body.dark .sun-icon {
+    display: none;
+}
+
+body.dark .moon-icon {
+    display: block;
+}
+
+#login-link {
+    padding: 6px 16px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+#login-link:hover {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+
+/* 4. MAIN + CARDS (smaller gaps than before) */
+#main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 20px;
+}
+
+#department-info,
+#selectors,
+#course-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px 18px;
+}
+
+
+/* 5. DEPARTMENT INFO */
+#department-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+#department-name {
+    font-size: 1.5rem;
+    line-height: 1.25;
+}
+
+#university-name {
+    color: var(--muted);
+}
+
+#bookmark-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+#bookmark-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+#bookmark-btn:hover {
+    background: var(--hover);
+}
+
+#bookmark-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+#bookmark-hint {
+    margin-top: 2px;
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+#bookmark-hint.alert {
+    color: var(--text);
+    font-weight: 700;
+}
+
+
+/* 6. LEVEL AND TERM BUTTONS */
+#selectors {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 24px;
+    transition: opacity 0.2s;
+}
+
+/* While a search is active the tabs fade a little (see script.js) */
+#selectors.dimmed {
+    opacity: 0.45;
+}
+
+#level-tabs,
+#term-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tab-btn {
+    padding: 6px 18px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.tab-btn:hover {
+    border-color: var(--accent);
+}
+
+.tab-btn[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 600;
+}
+
+
+/* 7. COURSE TABLE */
+#course-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin-bottom: 10px;
+}
+
+#course-heading {
+    font-size: 1.1rem;
+}
+
+#course-summary {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+#table-wrap {
+    overflow-x: auto;
+}
+
+#course-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#course-table th,
+#course-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+#course-table th {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    border-bottom: 2px solid var(--accent);
+}
+
+/* Course rows are clickable */
+#course-table tbody tr.course-row {
+    cursor: pointer;
+}
+
+#course-table tbody tr.course-row:hover {
+    background: var(--hover);
+}
+
+.where {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+.view-btn {
+    padding: 3px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    background: transparent;
+    font-size: 0.85rem;
+}
+
+.course-row:hover .view-btn {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+/* Placeholder row */
+#course-table td.empty-cell {
+    padding: 28px 12px;
+    text-align: center;
+    color: var(--muted);
+    font-style: italic;
+}
+
+
+/* 8. SLIDING DETAIL WINDOW (drawer from the right) */
+#overlay {
+    position: fixed;
+    inset: 0;                               /* top/right/bottom/left = 0 */
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 20;
+}
+
+#overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+#course-detail {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: min(420px, 100%);
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    padding: 20px;
+    overflow-y: auto;
+    transform: translateX(100%);            /* parked outside the screen */
+    visibility: hidden;
+    transition: transform 0.3s, visibility 0.3s;
+    z-index: 30;
+}
+
+#course-detail.open {
+    transform: translateX(0);               /* slides in */
+    visibility: visible;
+}
+
+#detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid var(--accent);
+}
+
+#detail-title {
+    font-size: 1.25rem;
+    line-height: 1.3;
+}
+
+#detail-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+#detail-close {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+#detail-close:hover {
+    background: var(--hover);
+}
+
+#course-detail h3 {
+    margin: 14px 0 6px;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+}
+
+#course-detail ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+#course-detail li {
+    margin-bottom: 4px;
+}
+
+
+/* 9. FOOTER */
+#site-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 18px 0 12px;
+    font-size: 0.9rem;
+}
+
+#footer-inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px 20px;
+}
+
+#footer-title {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+#footer-tagline {
+    color: var(--muted);
+    font-style: italic;
+}
+
+#contact-title {
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+#footer-links a,
+#social-links a {
+    color: var(--muted);
+}
+
+#footer-links a:hover,
+#social-links a:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+#copyright {
+    grid-column: 1 / -1;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
+
+/* 10. SMALL SCREENS */
+@media (max-width: 760px) {
+    #header-left,
+    #header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    #search-form {
+        flex: 1;
+    }
+
+    #search-box {
+        width: 100%;
+    }
+
+    #nav-list {
+        flex-wrap: wrap;
+    }
+
+    #department-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #bookmark-box {
+        flex-direction: row;
+        gap: 8px;
+    }
+}
