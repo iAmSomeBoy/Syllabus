@@ -1,37 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Explore syllabi from every faculty, across universities.">
     <title>Higher Syllabus</title>
     <link rel="stylesheet" href="style.css">
-    <!-- defer = load the script after the page is built -->
+    <!-- defer = run after the page is built; data must load before script.js -->
+    <script src="level1-term1.js" defer></script>
     <script src="script.js" defer></script>
 </head>
-
 <body>
 
-    <!-- ============ HEADER ============ -->
     <header id="site-header">
         <div class="container" id="header-inner">
-
-            <!-- Left: logo + search -->
             <div id="header-left">
                 <a id="logo" href="index.html">
                     <span id="logo-mark" aria-hidden="true">HS</span>
                     <span id="logo-text">Syllabus</span>
                 </a>
-
                 <form id="search-form" role="search" action="#" method="get">
                     <label for="search-box" class="visually-hidden">Search a subject</label>
                     <input id="search-box" name="q" type="search" placeholder="Search a subject..." autocomplete="off">
-                    <button id="search-btn" type="submit">Search</button>
+                    <button id="search-btn" type="submit" aria-label="Search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="M21 21l-4.5-4.5"></path>
+                        </svg>
+                    </button>
                 </form>
             </div>
 
-            <!-- Right: navigation + actions -->
             <div id="header-right">
                 <nav id="main-nav" aria-label="Main navigation">
                     <ul id="nav-list">
@@ -43,54 +43,34 @@
                 </nav>
 
                 <button id="mode-toggle" type="button" aria-pressed="false" aria-label="Toggle dark mode">
-                    <!-- Sun icon (shown in light mode) -->
-                    <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
+                    <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="12" r="5"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line>
-                        <line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line>
-                        <line x1="21" y1="12" x2="23" y2="12"></line>
-                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
                     </svg>
-                    <!-- Moon icon (shown in dark mode) -->
-                    <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        aria-hidden="true">
+                    <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
                 </button>
 
                 <a id="login-link" href="#">Log In</a>
             </div>
-
         </div>
     </header>
 
-
-    <!-- ============ MAIN CONTENT ============ -->
     <main id="main-content" class="container">
-
-        <!-- Section 1: department info + bookmark -->
         <section id="department-info" aria-labelledby="department-name">
             <div id="department-text">
                 <h1 id="department-name">Computer Science and Engineering</h1>
                 <p id="university-name">Jahangirnagar University, Savar, Dhaka</p>
             </div>
-
             <div id="bookmark-box">
-                <button id="bookmark-btn" type="button" aria-pressed="false"
-                    aria-label="Bookmark this department">&#9825;</button>
-                <small id="bookmark-hint">Log in first to bookmark</small>
+                <button id="bookmark-btn" type="button" aria-pressed="false" aria-label="Bookmark this department">&#9825;</button>
+                <small id="bookmark-hint">Bookmark it</small>
             </div>
         </section>
 
-
-        <!-- Section 2: level and term selectors (data-level / data-term are read by JavaScript) -->
         <section id="selectors" aria-label="Select level and term">
             <div id="level-tabs" role="group" aria-label="Level">
                 <button type="button" class="tab-btn" data-level="1" aria-pressed="true">Level 1</button>
@@ -98,21 +78,17 @@
                 <button type="button" class="tab-btn" data-level="3" aria-pressed="false">Level 3</button>
                 <button type="button" class="tab-btn" data-level="4" aria-pressed="false">Level 4</button>
             </div>
-
             <div id="term-tabs" role="group" aria-label="Term">
                 <button type="button" class="tab-btn" data-term="1" aria-pressed="true">Term 1</button>
                 <button type="button" class="tab-btn" data-term="2" aria-pressed="false">Term 2</button>
             </div>
         </section>
 
-
-        <!-- Section 3: course table (rows are created by script.js) -->
         <section id="course-section" aria-labelledby="course-heading">
             <div id="course-top">
                 <h2 id="course-heading">Courses: Level 1, Term 1</h2>
                 <p id="course-summary"></p>
             </div>
-
             <div id="table-wrap">
                 <table id="course-table">
                     <caption class="visually-hidden">List of courses with credit and hours</caption>
@@ -125,17 +101,12 @@
                             <th scope="col">Details</th>
                         </tr>
                     </thead>
-                    <tbody id="course-body">
-                        <!-- JavaScript fills this -->
-                    </tbody>
+                    <tbody id="course-body"></tbody>
                 </table>
             </div>
         </section>
-
     </main>
 
-
-    <!-- ============ SLIDING DETAIL WINDOW ============ -->
     <div id="overlay"></div>
 
     <aside id="course-detail" aria-labelledby="detail-title" aria-hidden="true">
@@ -146,52 +117,40 @@
             </div>
             <button id="detail-close" type="button" aria-label="Close details">&times;</button>
         </header>
-
+        <p id="detail-desc"></p>
         <section id="detail-topics-box">
             <h3>Topics</h3>
             <ul id="detail-topics"></ul>
         </section>
-
         <section id="detail-books-box">
             <h3>Reference Books</h3>
             <ul id="detail-books"></ul>
         </section>
     </aside>
 
-
-    <!-- ============ FOOTER ============ -->
     <footer id="site-footer">
         <div class="container" id="footer-inner">
-
             <div id="footer-brand">
                 <p id="footer-title">Syllabus</p>
                 <p id="footer-tagline">Look before you leap!!</p>
             </div>
-
             <nav id="footer-nav" aria-label="Footer navigation">
                 <ul id="footer-links">
                     <li><a href="#">About</a></li>
-                    <a href="mailto:ashikur_jucse@gmail.com">Email</a>
-
-                    
+                    <li><a href="mailto:ashikur_jucse@gmail.com">Email</a></li>
                     <li><a href="#">Terms &amp; Conditions</a></li>
                 </ul>
             </nav>
-
             <div id="footer-contact">
-                <p id="contact-title"></p>
                 <ul id="social-links">
                     <li><a href="#">Share Syllabus</a></li>
                     <li><a href="#">Facebook</a></li>
                     <li><a href="#">LinkedIn</a></li>
                 </ul>
             </div>
-
             <p id="copyright">&copy; iAmSomeBoy (Ashikur Rahman) JUCSE53</p>
-
         </div>
     </footer>
 
 </body>
-
 </html>

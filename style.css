@@ -597,3 +597,26 @@ body.dark .moon-icon {
         gap: 8px;
     }
 }
+
+/* Wider page, so header and cards stay aligned */
+.container { max-width: 1100px; }
+
+/* Round search icon button */
+#search-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+/* Large screens: one row, long search box */
+@media (min-width: 901px) {
+    #header-inner { flex-wrap: nowrap; }
+    #header-left { flex: 1; }
+    #search-form { flex: 1; }
+    #search-box { flex: 1; min-width: 0; }
+}
